@@ -2,15 +2,13 @@ import { NextRequest, NextResponse } from 'next/server'
 import Stripe from 'stripe'
 import { getAdmin } from '@/lib/supabase/admin'
 
-const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!)
-
-const webhookSecret = process.env.STRIPE_WEBHOOK_SECRET!
-
 export async function POST(request: NextRequest) {
   const supabase = getAdmin()
-  if (!supabase) {
+  const key = process.env.STRIPE_SECRET_KEY
+  if (!supabase || !key || !process.env.STRIPE_WEBHOOK_SECRET) {
     return NextResponse.json({ error: 'Service unavailable' }, { status: 503 })
   }
+  const stripe = new Stripe(key)
 
   const body = await request.text()
   const signature = request.headers.get('stripe-signature')!
@@ -18,7 +16,7 @@ export async function POST(request: NextRequest) {
   let event: Stripe.Event
 
   try {
-    event = stripe.webhooks.constructEvent(body, signature, webhookSecret)
+    event = stripe.webhooks.constructEvent(body, signature, process.env.STRIPE_WEBHOOK_SECRET!)
   } catch (error) {
     console.error('Webhook signature verification failed:', error)
     return NextResponse.json(
@@ -72,6 +70,9 @@ export async function POST(request: NextRequest) {
 }
 
 async function handleSubscriptionChange(subscription: Stripe.Subscription) {
+  const supabase = getAdmin()
+  if (!supabase) return
+
   const customerId = subscription.customer as string
   const planType = getPlanType(subscription.items.data[0].price)
   const status = subscription.status === 'active' ? 'active' : 'past_due'
@@ -90,6 +91,9 @@ async function handleSubscriptionChange(subscription: Stripe.Subscription) {
 }
 
 async function handleSubscriptionCanceled(subscription: Stripe.Subscription) {
+  const supabase = getAdmin()
+  if (!supabase) return
+
   const customerId = subscription.customer as string
 
   await supabase
@@ -102,6 +106,9 @@ async function handleSubscriptionCanceled(subscription: Stripe.Subscription) {
 }
 
 async function handleInvoicePaymentSucceeded(invoice: Stripe.Invoice) {
+  const supabase = getAdmin()
+  if (!supabase) return
+
   const customerId = invoice.customer as string
 
   await supabase
@@ -111,6 +118,9 @@ async function handleInvoicePaymentSucceeded(invoice: Stripe.Invoice) {
 }
 
 async function handleInvoicePaymentFailed(invoice: Stripe.Invoice) {
+  const supabase = getAdmin()
+  if (!supabase) return
+
   const customerId = invoice.customer as string
 
   await supabase

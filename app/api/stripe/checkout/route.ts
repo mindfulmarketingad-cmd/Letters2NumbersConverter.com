@@ -2,13 +2,13 @@ import { NextRequest, NextResponse } from 'next/server'
 import Stripe from 'stripe'
 import { getAdmin } from '@/lib/supabase/admin'
 
-const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!)
-
 export async function POST(request: NextRequest) {
   const supabase = getAdmin()
-  if (!supabase) {
+  const key = process.env.STRIPE_SECRET_KEY
+  if (!supabase || !key) {
     return NextResponse.json({ error: 'Service unavailable' }, { status: 503 })
   }
+  const stripe = new Stripe(key)
 
   try {
     const { planType, userId, email } = await request.json()

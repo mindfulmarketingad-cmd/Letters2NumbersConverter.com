@@ -1,8 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import Anthropic from '@anthropic-ai/sdk'
 
-const anthropic = new Anthropic()
-
 function extractJson(text: string) {
   const start = text.indexOf('{')
   const end = text.lastIndexOf('}')
@@ -11,6 +9,7 @@ function extractJson(text: string) {
 }
 
 export async function POST(req: NextRequest) {
+  const anthropic = new Anthropic()
   try {
     const { text, imageBase64, imageMediaType } = await req.json()
 

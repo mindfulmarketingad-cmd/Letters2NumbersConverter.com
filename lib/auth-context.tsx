@@ -1,13 +1,10 @@
 'use client'
 
 import { createContext, useContext, useEffect, useState } from 'react'
-import { createClient } from '@supabase/supabase-js'
+import { getAnon } from '@/lib/supabase/anon'
 import type { User } from '@supabase/supabase-js'
 
-const supabase = createClient(
-  process.env.NEXT_PUBLIC_SUPABASE_URL!,
-  process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
-)
+const supabase = getAnon()
 
 interface AuthContextType {
   user: User | null
@@ -26,7 +23,10 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [loading, setLoading] = useState(true)
 
   useEffect(() => {
-    // Check if user is logged in
+    if (!supabase) {
+      setLoading(false)
+      return
+    }
     const checkAuth = async () => {
       const { data: { user } } = await supabase.auth.getUser()
       setUser(user || null)
@@ -35,7 +35,6 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
     checkAuth()
 
-    // Listen for auth changes
     const { data: { subscription } } = supabase.auth.onAuthStateChange(
       async (_event, session) => {
         setUser(session?.user || null)
@@ -47,17 +46,20 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   }, [])
 
   const signUp = async (email: string, password: string) => {
+    if (!supabase) throw new Error('Auth is not configured')
     const { error } = await supabase.auth.signUp({ email, password })
     if (error) throw error
   }
 
   const signIn = async (email: string, password: string) => {
+    if (!supabase) throw new Error('Auth is not configured')
     const { error } = await supabase.auth.signInWithPassword({ email, password })
     if (error) throw error
   }
 
   const signInWithGoogle = async () => {
     const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? window.location.origin
+    if (!supabase) throw new Error('Auth is not configured')
     const { error } = await supabase.auth.signInWithOAuth({
       provider: 'google',
       options: {
@@ -68,11 +70,13 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   }
 
   const signOut = async () => {
+    if (!supabase) throw new Error('Auth is not configured')
     const { error } = await supabase.auth.signOut()
     if (error) throw error
   }
 
   const getAccessToken = async (): Promise<string | null> => {
+    if (!supabase) return null
     const { data: { session } } = await supabase.auth.getSession()
     return session?.access_token ?? null
   }

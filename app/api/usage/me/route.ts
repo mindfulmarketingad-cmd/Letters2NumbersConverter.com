@@ -1,10 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { createClient } from '@supabase/supabase-js'
+import { getAdmin } from '@/lib/supabase/admin'
 
-const supabase = createClient(
-  process.env.NEXT_PUBLIC_SUPABASE_URL!,
-  process.env.SUPABASE_SERVICE_ROLE_KEY!
-)
 
 const ANON_LIMIT = 10
 const FREE_LIMIT = 25
@@ -18,6 +14,11 @@ function startOfToday() {
 }
 
 export async function GET(request: NextRequest) {
+  const supabase = getAdmin()
+  if (!supabase) {
+    return NextResponse.json({ error: 'Service unavailable' }, { status: 503 })
+  }
+
   try {
     // Read the httpOnly sessionId cookie server-side
     const sessionId = request.cookies.get('sessionId')?.value ?? null

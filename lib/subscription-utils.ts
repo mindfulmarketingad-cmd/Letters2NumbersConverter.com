@@ -1,9 +1,6 @@
-import { createClient } from '@supabase/supabase-js'
+import { getAnon } from '@/lib/supabase/anon'
 
-const supabase = createClient(
-  process.env.NEXT_PUBLIC_SUPABASE_URL!,
-  process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
-)
+const supabase = getAnon()
 
 export const USAGE_LIMITS = {
   ANONYMOUS: 10,
@@ -22,6 +19,10 @@ export async function getRemainingUses(
 
   let usageCount = 0
   let limit = USAGE_LIMITS.ANONYMOUS
+
+  if (!supabase) {
+    return userId ? USAGE_LIMITS.FREE_ACCOUNT : USAGE_LIMITS.ANONYMOUS
+  }
 
   // If user exists, check their subscription and usage
   if (userId) {
@@ -68,6 +69,7 @@ export async function recordToolUsage(
   sessionId?: string
 ): Promise<boolean> {
   if (!userId && !sessionId) return false
+  if (!supabase) return false
 
   const { error } = await supabase
     .from('usage_tracking')
@@ -92,6 +94,7 @@ export async function canUseTool(
 
 // Get user subscription status
 export async function getUserSubscription(userId: string) {
+  if (!supabase) return null
   const { data, error } = await supabase
     .from('user_subscriptions')
     .select('*')
@@ -109,6 +112,7 @@ export async function createSubscription(
   stripeSubscriptionId: string,
   planType: 'pro_monthly' | 'pro_yearly'
 ) {
+  if (!supabase) throw new Error('Auth is not configured')
   const { data, error } = await supabase
     .from('user_subscriptions')
     .upsert({
@@ -132,6 +136,7 @@ export async function updateSubscriptionStatus(
 ) {
   const updateData: any = { status, updated_at: new Date().toISOString() }
   if (planType) updateData.plan_type = planType
+  if (!supabase) throw new Error('Auth is not configured')
 
   const { data, error } = await supabase
     .from('user_subscriptions')
@@ -145,6 +150,7 @@ export async function updateSubscriptionStatus(
 
 // Get usage stats for a user
 export async function getUserUsageStats(userId: string) {
+  if (!supabase) return null
   const { data, error, count } = await supabase
     .from('usage_tracking')
     .select('tool_id, created_at', { count: 'exact' })

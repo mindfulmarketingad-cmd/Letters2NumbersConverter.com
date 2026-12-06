@@ -2,13 +2,10 @@
 
 import { useState, useEffect } from 'react'
 import { useRouter, useSearchParams } from 'next/navigation'
-import { createClient } from '@supabase/supabase-js'
+import { getAnon } from '@/lib/supabase/anon'
 import { Mail, Lock, LogIn } from 'lucide-react'
 
-const supabase = createClient(
-  process.env.NEXT_PUBLIC_SUPABASE_URL!,
-  process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
-)
+const supabase = getAnon()
 
 function GoogleIcon() {
   return (
@@ -47,6 +44,7 @@ export function SignInForm() {
     setGoogleLoading(true)
     try {
       const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? window.location.origin
+      if (!supabase) throw new Error('Auth is not configured')
       const { error: oauthError } = await supabase.auth.signInWithOAuth({
         provider: 'google',
         options: {
@@ -66,6 +64,7 @@ export function SignInForm() {
     setError('')
     setLoading(true)
     try {
+      if (!supabase) throw new Error('Auth is not configured')
       const { error: signInError } = await supabase.auth.signInWithPassword({ email, password })
       if (signInError) { setError(signInError.message); return }
       router.push('/dashboard')
@@ -81,6 +80,7 @@ export function SignInForm() {
     setError('')
     setLoading(true)
     try {
+      if (!supabase) throw new Error('Auth is not configured')
       const { data: authData, error: signUpError } = await supabase.auth.signUp({
         email,
         password,

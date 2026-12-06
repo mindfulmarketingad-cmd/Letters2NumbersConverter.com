@@ -1,13 +1,14 @@
 import { NextResponse } from 'next/server'
-import { createClient } from '@supabase/supabase-js'
+import { getAdmin } from '@/lib/supabase/admin'
 
-const admin = createClient(
-  process.env.NEXT_PUBLIC_SUPABASE_URL!,
-  process.env.SUPABASE_SERVICE_ROLE_KEY!
-)
 
 // GET /api/hackathon/profiles — public list of all hacker profiles
 export async function GET() {
+  const admin = getAdmin()
+  if (!admin) {
+    return NextResponse.json({ error: 'Service unavailable' }, { status: 503 })
+  }
+
   const { data, error } = await admin
     .from('hackmate_profiles')
     .select('*')

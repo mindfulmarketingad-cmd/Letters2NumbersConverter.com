@@ -2,14 +2,11 @@
 
 import { useEffect, useState } from 'react'
 import { useRouter } from 'next/navigation'
-import { createClient } from '@supabase/supabase-js'
+import { getAnon } from '@/lib/supabase/anon'
 import { SiteHeader } from '@/components/site-header'
 import { SiteFooter } from '@/components/site-footer'
 
-const supabase = createClient(
-  process.env.NEXT_PUBLIC_SUPABASE_URL!,
-  process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
-)
+const supabase = getAnon()
 
 export default function AuthCallbackPage() {
   const router = useRouter()
@@ -20,6 +17,7 @@ export default function AuthCallbackPage() {
     // - PKCE flow: ?code= query param
     // - Implicit flow: #access_token= hash fragment
     // getSession() picks up whichever is present in the URL.
+    if (!supabase) return
     supabase.auth.getSession().then(({ data: { session }, error: sessionError }) => {
       if (sessionError) {
         setError(sessionError.message)

@@ -37,11 +37,11 @@ const jsonLd = {
   publisher: {
     '@type': 'Organization',
     name: 'Letters to Numbers Converter',
-    url: 'https://letters2numbersconverter.com',
+    url: 'https://www.letters2numbersconverter.com',
   },
   mainEntityOfPage: {
     '@type': 'WebPage',
-    '@id': 'https://letters2numbersconverter.com/blog/how-to-encode-a-url',
+    '@id': 'https://www.letters2numbersconverter.com/blog/how-to-encode-a-url',
   },
 }
 
@@ -96,13 +96,13 @@ const breadcrumbJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'BreadcrumbList',
   itemListElement: [
-    { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://letters2numbersconverter.com' },
-    { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://letters2numbersconverter.com/blog' },
+    { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.letters2numbersconverter.com' },
+    { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://www.letters2numbersconverter.com/blog' },
     {
       '@type': 'ListItem',
       position: 3,
       name: 'How To Encode A URL',
-      item: 'https://letters2numbersconverter.com/blog/how-to-encode-a-url',
+      item: 'https://www.letters2numbersconverter.com/blog/how-to-encode-a-url',
     },
   ],
 }

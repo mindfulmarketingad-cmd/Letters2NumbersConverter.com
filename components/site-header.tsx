@@ -30,6 +30,9 @@ export function SiteHeader() {
         
         {/* Desktop Navigation */}
         <nav className="hidden md:flex items-center gap-8 text-sm font-medium">
+          <Link href="/" className="text-muted-foreground hover:text-foreground transition-colors">
+            Home
+          </Link>
           <Link href="/tools" className="text-muted-foreground hover:text-foreground transition-colors">
             Tools
           </Link>
@@ -75,6 +78,13 @@ export function SiteHeader() {
       {isMenuOpen && (
         <div className="md:hidden border-t border-border bg-background">
           <nav className="container mx-auto px-4 py-4 flex flex-col gap-4">
+            <Link
+              href="/"
+              className="text-muted-foreground hover:text-foreground transition-colors py-2 font-medium"
+              onClick={() => setIsMenuOpen(false)}
+            >
+              Home
+            </Link>
             <Link
               href="/tools"
               className="text-muted-foreground hover:text-foreground transition-colors py-2 font-medium"

@@ -19,10 +19,10 @@ export const metadata: Metadata = {
     title: 'Military ABC Codes List - Complete Reference Guide',
     description: 'Comprehensive list of military ABC codes, phonetic alphabet, and tactical communication standards used across military and emergency services.',
     type: 'article',
-    url: 'https://letters2numbersconverter.com/blog/military-abc-codes-list',
+    url: 'https://www.letters2numbersconverter.com/blog/military-abc-codes-list',
     images: [
       {
-        url: 'https://letters2numbersconverter.com/images/blog/military-abc-codes-reference.jpg',
+        url: 'https://www.letters2numbersconverter.com/images/blog/military-abc-codes-reference.jpg',
         width: 1200,
         height: 630,
         alt: 'Military ABC Codes Reference Chart',
@@ -30,7 +30,7 @@ export const metadata: Metadata = {
     ],
   },
   alternates: {
-    canonical: 'https://letters2numbersconverter.com/blog/military-abc-codes-list',
+    canonical: 'https://www.letters2numbersconverter.com/blog/military-abc-codes-list',
   },
 }
 

@@ -18,10 +18,10 @@ export const metadata: Metadata = {
     title: 'Alpha Bravo Charlie Code List - NATO Phonetic Alphabet',
     description: 'Complete reference guide to Alpha Bravo Charlie and the full NATO phonetic alphabet with pronunciations.',
     type: 'article',
-    url: 'https://letters2numbersconverter.com/blog/alpha-bravo-charlie-code-list',
+    url: 'https://www.letters2numbersconverter.com/blog/alpha-bravo-charlie-code-list',
     images: [
       {
-        url: 'https://letters2numbersconverter.com/images/blog/alpha-bravo-charlie-code-chart.jpg',
+        url: 'https://www.letters2numbersconverter.com/images/blog/alpha-bravo-charlie-code-chart.jpg',
         width: 1200,
         height: 630,
         alt: 'Alpha Bravo Charlie NATO Phonetic Alphabet Code List',
@@ -29,7 +29,7 @@ export const metadata: Metadata = {
     ],
   },
   alternates: {
-    canonical: 'https://letters2numbersconverter.com/blog/alpha-bravo-charlie-code-list',
+    canonical: 'https://www.letters2numbersconverter.com/blog/alpha-bravo-charlie-code-list',
   },
   author: 'Neo',
 }

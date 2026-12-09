@@ -36,11 +36,11 @@ export const metadata: Metadata = {
     title: 'WEBM Compressor - Reduce Video File Sizes',
     description: 'Compress WebM videos instantly with advanced quality controls and no file size limits.',
     type: 'website',
-    url: 'https://letters2numbersconverter.com/tools/webm-compressor',
+    url: 'https://www.letters2numbersconverter.com/tools/webm-compressor',
     images: [{ url: `${BASE_URL}/og-image.png`, width: 1200, height: 630, alt: "WEBM Compressor | Letters2NumbersConverter.com" }],
   },
   alternates: {
-    canonical: 'https://letters2numbersconverter.com/tools/webm-compressor',
+    canonical: 'https://www.letters2numbersconverter.com/tools/webm-compressor',
   },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true } },
   twitter: { card: 'summary_large_image', title: "WEBM Compressor | Letters2NumbersConverter.com", description: "WEBM Compressor - Compress WebM video files online instantly. Reduce file size without losing quality. Browser-based, no upload, no signup required.", images: [`${BASE_URL}/og-image.png`] },

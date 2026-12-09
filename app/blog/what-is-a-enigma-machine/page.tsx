@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import Image from 'next/image'
 
-const BASE_URL = 'https://letters2numbersconverter.com'
+const BASE_URL = 'https://www.letters2numbersconverter.com'
 const PAGE_URL = `${BASE_URL}/blog/what-is-a-enigma-machine`
 const PUBLISHED = '2026-05-14T00:00:00.000Z'
 

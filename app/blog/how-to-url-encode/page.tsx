@@ -35,16 +35,16 @@ const jsonLd = {
   headline: 'How To URL Encode — Percent Encoding Explained with Examples',
   datePublished: '2026-05-14T00:00:00.000Z',
   dateModified: '2026-05-14T00:00:00.000Z',
-  image: 'https://letters2numbersconverter.com/images/blog/ascii-encoding.jpg',
+  image: 'https://www.letters2numbersconverter.com/images/blog/ascii-encoding.jpg',
   author: { '@type': 'Person', name: 'John Reed' },
   publisher: {
     '@type': 'Organization',
     name: 'Letters to Numbers Converter',
-    url: 'https://letters2numbersconverter.com',
+    url: 'https://www.letters2numbersconverter.com',
   },
   mainEntityOfPage: {
     '@type': 'WebPage',
-    '@id': 'https://letters2numbersconverter.com/blog/how-to-url-encode',
+    '@id': 'https://www.letters2numbersconverter.com/blog/how-to-url-encode',
   },
 }
 
@@ -99,13 +99,13 @@ const breadcrumbJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'BreadcrumbList',
   itemListElement: [
-    { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://letters2numbersconverter.com' },
-    { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://letters2numbersconverter.com/blog' },
+    { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.letters2numbersconverter.com' },
+    { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://www.letters2numbersconverter.com/blog' },
     {
       '@type': 'ListItem',
       position: 3,
       name: 'How To URL Encode',
-      item: 'https://letters2numbersconverter.com/blog/how-to-url-encode',
+      item: 'https://www.letters2numbersconverter.com/blog/how-to-url-encode',
     },
   ],
 }

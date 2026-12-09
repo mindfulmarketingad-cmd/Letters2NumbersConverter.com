@@ -21,7 +21,7 @@ export const metadata: Metadata = {
     title: 'Best Decipherer Tool Online - Letters2NumbersConverter.com',
     description: 'The most comprehensive deciphering tool suite. Decode base64, convert letters to numbers, translate morse code, and decrypt ciphers instantly.',
     type: 'article',
-    url: 'https://letters2numbersconverter.com/blog/best-decipherer-tool',
+    url: 'https://www.letters2numbersconverter.com/blog/best-decipherer-tool',
     images: [
       {
         url: '/images/best-decipherer-tool.jpg',
@@ -48,7 +48,7 @@ export default function BestDeciphererToolPage() {
       'Comprehensive guide to the best decipherer tool online, featuring base64 decoding, letters to numbers conversion, morse code translation, and cipher decryption.',
     image: {
       '@type': 'ImageObject',
-      url: 'https://letters2numbersconverter.com/images/best-decipherer-tool.jpg',
+      url: 'https://www.letters2numbersconverter.com/images/best-decipherer-tool.jpg',
       width: 1200,
       height: 630,
       alt: 'Best Decipherer Tool - Decode Multiple Formats Online',
@@ -63,7 +63,7 @@ export default function BestDeciphererToolPage() {
       name: 'Letters2NumbersConverter.com',
       logo: {
         '@type': 'ImageObject',
-        url: 'https://letters2numbersconverter.com/logo.png',
+        url: 'https://www.letters2numbersconverter.com/logo.png',
         width: 200,
         height: 60,
       },

@@ -37,11 +37,11 @@ export const metadata: Metadata = {
     title: 'Pie Graph Maker - Create Beautiful Pie Charts Online',
     description: 'Create, customize, and download professional pie charts instantly with our free online pie graph maker.',
     type: 'website',
-    url: 'https://letters2numbersconverter.com/tools/pie-graph-maker',
+    url: 'https://www.letters2numbersconverter.com/tools/pie-graph-maker',
     images: [{ url: `${BASE_URL}/og-image.png`, width: 1200, height: 630, alt: "Pie Graph Maker | Free Online Pie Chart Creator" }],
   },
   alternates: {
-    canonical: 'https://letters2numbersconverter.com/tools/pie-graph-maker',
+    canonical: 'https://www.letters2numbersconverter.com/tools/pie-graph-maker',
   },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true } },
   twitter: { card: 'summary_large_image', title: "Pie Graph Maker | Free Online Pie Chart Creator", description: "Pie Graph Maker - Create beautiful, interactive pie charts online instantly. Customize colors, labels, and styles. No signup needed. Download as PNG or embed on your website.", images: [`${BASE_URL}/og-image.png`] },

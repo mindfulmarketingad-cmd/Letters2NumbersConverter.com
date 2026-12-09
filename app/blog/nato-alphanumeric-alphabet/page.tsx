@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     title: "NATO Alphanumeric Alphabet",
     description: "Master the NATO alphanumeric alphabet used for clear communication across industries and militaries worldwide.",
     type: "article",
-    url: "https://letters2numbersconverter.com/blog/nato-alphanumeric-alphabet",
+    url: "https://www.letters2numbersconverter.com/blog/nato-alphanumeric-alphabet",
   },
 }
 
